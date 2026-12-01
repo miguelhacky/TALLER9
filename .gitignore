@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+plataforma.db
+.env
+.coverage
+paquete-taller9/
+*.zip
+Guía del taller 9 producto mínimo viable de la plataforma lúdica.pdf
