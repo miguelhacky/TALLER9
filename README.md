@@ -1,5 +1,9 @@
 # Plataforma lúdica: Música e instrumentos
 
+## Informe de entrega
+
+El informe en PDF con el resumen de implementación y las capturas está en [TALLER9_MVP.pdf](TALLER9_MVP.pdf). Las imágenes originales están en `evidencias/capturas/`.
+
 ## Descripción
 
 Aplicación educativa para que niños de una clase practiquen contenidos de música con actividades de memoria de parejas. El docente administra el contenido y consulta el progreso de cada estudiante.

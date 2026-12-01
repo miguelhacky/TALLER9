@@ -14,10 +14,12 @@ MVP de la plataforma lúdica implementado para Música: instrumentos, mecánica 
 
 ## Verificación y pendientes
 
-- Pruebas de aceptación: 61 pasaron en el entorno local.
-- Despliegue Render, pruebas del recorrido en la URL pública y capturas verificables de Render quedan pendientes de asociar el servicio; no se proporcionó una URL pública ni configuración de servicio.
-- El primer envío a GitHub requiere establecer la rama inicial, porque el repositorio remoto no tenía commits.
+- Pruebas de aceptación: 61 pasaron en el entorno local; Ruff pasó.
+- El PR agregador [#1](https://github.com/miguelhacky/TALLER9/pull/1) se fusionó a `main`; su comprobación de CI terminó correctamente. Se publicó la etiqueta `v1.0`.
+- El repositorio remoto estaba vacío al iniciar. Se integró el MVP en un solo PR, no en los seis PR incrementales descritos en la guía.
+- No se capturaron durante el trabajo las salidas iniciales en rojo ni los planes previos a la implementación; no se recrean como evidencia retrospectiva.
+- El servicio Render aún no está creado: el panel requiere iniciar sesión y no se proporcionó una URL pública. El recorrido público y las capturas de Render quedan pendientes.
 
 ## Siguiente paso
 
-Crear el servicio Web Service desde `render.yaml`, configurar la contraseña docente como secreto, verificar el recorrido publicado y actualizar el informe de entrega con las capturas públicas.
+Crear el servicio Web Service desde `render.yaml`, configurar la contraseña docente como secreto y verificar el recorrido publicado. El informe de entrega y las capturas locales y públicas disponibles se guardan en la raíz y en `evidencias/capturas/`.
