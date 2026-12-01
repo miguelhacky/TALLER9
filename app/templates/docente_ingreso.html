@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Acceso docente{% endblock %}
+{% block content %}
+<section class="hero-card login-card teacher-card">
+  <div class="eyebrow">ESPACIO DOCENTE</div>
+  <h1>Bienvenido, docente</h1>
+  <p class="lead">Ingresa para consultar el avance de tu clase.</p>
+  {% if aviso %}<p class="notice" role="alert">{{ aviso }}</p>{% endif %}
+  <form class="stack-form" action="/docente/ingreso" method="post">
+    <label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" autocomplete="username" required>
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+    <button class="button button-primary button-wide" type="submit">Ver mi reporte <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+{% endblock %}

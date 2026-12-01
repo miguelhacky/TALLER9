@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>{% block title %}Ritmo y notas{% endblock %} · Plataforma lúdica</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/entrar" aria-label="Ritmo y notas, inicio">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>Ritmo y notas</span>
+      </a>
+      <span class="header-note">Aprender también puede sonar</span>
+    </header>
+    <main class="page-shell">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <span>Plataforma lúdica · {{ curso }}</span>
+      <span>Versión {{ version }}</span>
+    </footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

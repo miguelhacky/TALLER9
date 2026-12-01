@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Elige tu personaje{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <a class="back-link" href="/entrar">← Cambiar código</a>
+  <div class="eyebrow">CLASE {{ codigo }}</div>
+  <h1>¿Quién va a jugar hoy?</h1>
+  <p class="lead">Elige tu nombre y un avatar para comenzar.</p>
+</section>
+{% if aviso %}<p class="notice" role="alert">{{ aviso }}</p>{% endif %}
+<form action="/entrar/{{ codigo }}" method="post" class="selection-form">
+  <fieldset class="panel">
+    <legend>1. Elige tu nombre</legend>
+    <div class="alias-grid">
+      {% for nino in ninos %}
+      <label class="alias-option">
+        <input type="radio" name="nino_id" value="{{ nino.id }}" {% if loop.first %}checked{% endif %} required>
+        <span class="alias-card">{{ nino.alias }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <fieldset class="panel">
+    <legend>2. Elige tu avatar</legend>
+    <div class="avatar-grid">
+      {% for avatar in avatares %}
+      <label class="avatar-option">
+        <input type="radio" name="avatar" value="{{ avatar }}" {% if loop.first %}checked{% endif %} required>
+        <span class="avatar-card">
+          <img src="/static/avatares/{{ avatar }}.svg" alt="{{ avatar }}">
+          <span>{{ avatar|capitalize }}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <button class="button button-primary button-wide" type="submit">Entrar a jugar <span aria-hidden="true">→</span></button>
+</form>
+{% endblock %}

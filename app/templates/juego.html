@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Tus actividades{% endblock %}
+{% block content %}
+<section class="welcome-banner">
+  <div class="avatar-bubble">
+    <img src="/static/avatares/{{ nino.avatar }}.svg" alt="Avatar de {{ nino.alias }}">
+  </div>
+  <div>
+    <div class="eyebrow">¡HOLA!</div>
+    <h1>{{ nino.alias }} <span aria-hidden="true">✨</span></h1>
+    <p>Elige una actividad y encuentra las parejas musicales.</p>
+  </div>
+  <form action="/salir" method="post" class="welcome-exit">
+    <button class="button button-quiet" type="submit">Salir</button>
+  </form>
+</section>
+<section class="section-heading">
+  <div>
+    <div class="eyebrow">TU RECORRIDO MUSICAL</div>
+    <h2>¿Qué quieres explorar?</h2>
+  </div>
+  <p class="subtle">Encuentra el instrumento y su respuesta.</p>
+</section>
+<div class="activity-grid">
+  {% for actividad in actividades %}
+  <article class="activity-card">
+    <div class="activity-number">0{{ loop.index }}</div>
+    <div class="activity-icon" aria-hidden="true">{% if loop.index == 1 %}🎻{% elif loop.index == 2 %}🥁{% else %}🎺{% endif %}</div>
+    <h3>{{ actividad.titulo }}</h3>
+    <p>{{ actividad.descripcion }}</p>
+    <a class="button button-secondary" href="/juego/{{ actividad.id }}">Jugar ahora <span aria-hidden="true">→</span></a>
+  </article>
+  {% else %}
+  <p>Aún no hay actividades disponibles.</p>
+  {% endfor %}
+</div>
+<p class="mechanic-note"><span aria-hidden="true">🧠</span> Mecánica: <strong>Memoria de parejas</strong> · cada actividad es un tablero de 10 cartas.</p>
+{% endblock %}
